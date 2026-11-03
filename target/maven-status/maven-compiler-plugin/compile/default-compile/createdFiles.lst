@@ -1,6 +1,9 @@
-cc222\gui_banquero\GUI_Banquero.class
-UI\main_gui$1.class
+UI\start_menu.class
 UI\main_gui.class
+UI\start_menu$1.class
+Modelo\model.class
+UI\main_gui$2.class
+UI\main_gui$1.class
+controlador\GUI_Banquero.class
 UI\main_gui$3.class
 Assets\PanelRound.class
-UI\main_gui$2.class
