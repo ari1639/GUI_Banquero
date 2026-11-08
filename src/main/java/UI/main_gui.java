@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package UI;
-
 /**
  *
  * @author Aris
@@ -11,14 +10,60 @@ package UI;
 public class main_gui extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(main_gui.class.getName());
-
+    private javax.swing.JTextField[][] matrixAP;
+    private javax.swing.JTextField[][] matrixMP;
+    private start_menu v1;
+    int m;
+    int n;
     /**
      * Creates new form user_gui
      */
-    public main_gui() {
+    public main_gui(start_menu ant) {
         initComponents();
+        this.v1=ant;
+        this.m=v1.getCP();
+        this.n=v1.getRP();
+        matrixAP = new javax.swing.JTextField[][] {
+            {ap00, ap01, ap02, ap03, ap04, ap05, ap06},
+            {ap10, ap11, ap12, ap13, ap14, ap15, ap16},
+            {ap20, ap21, ap22, ap23, ap24, ap25, ap26},
+            {ap30, ap31, ap32, ap33, ap34, ap35, ap36},
+            {ap40, ap41, ap42, ap43, ap44, ap45, ap46},
+            {ap50, ap51, ap52, ap53, ap54, ap55, ap56},
+            {ap60, ap61, ap62, ap63, ap64, ap65, ap66},
+            {ap70, ap71, ap72, ap73, ap74, ap75, ap76},
+            {ap80, ap81, ap82, ap83, ap84, ap85, ap86},
+            {ap90, ap91, ap92, ap93, ap94, ap95, ap96}
+        };
+        
+        matrixMP = new javax.swing.JTextField[][]{
+            {mp00, mp01, mp02, mp03, mp04, mp05, mp06},
+            {mp10, mp11, mp12, mp13, mp14, mp15, mp16},
+            {mp20, mp21, mp22, mp23, mp24, mp25, mp26},
+            {mp30, mp31, mp32, mp33, mp34, mp35, mp36},
+            {mp40, mp41, mp42, mp43, mp44, mp45, mp46},
+            {mp50, mp51, mp52, mp53, mp54, mp55, mp56},
+            {mp60, mp61, mp62, mp63, mp64, mp65, mp66},
+            {mp70, mp71, mp72, mp73, mp74, mp75, mp76},
+            {mp80, mp81, mp82, mp83, mp84, mp85, mp86},
+            {mp90, mp91, mp92, mp93, mp94, mp95, mp96}
+        };
+        for(int i=0;i<10;i++){
+            for(int j=0;j<7;j++){
+                matrixAP[i][j].setVisible(false);
+                matrixMP[i][j].setVisible(false);
+            }
+        }
+        matrixInit(m,n);
     }
-
+    private void matrixInit(int m , int n){
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                matrixAP[i][j].setVisible(true);
+                matrixMP[i][j].setVisible(true);
+            }
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,8 +78,6 @@ public class main_gui extends javax.swing.JFrame {
         reset_button = new Assets.PanelRound();
         exec_button = new Assets.PanelRound();
         bg_vector_resources = new Assets.PanelRound();
-        status_bg = new Assets.PanelRound();
-        event_listener = new Assets.PanelRound();
         matrix_title_proces_bg = new Assets.PanelRound();
         jLabel1 = new javax.swing.JLabel();
         matrix_title_resources_bg = new Assets.PanelRound();
@@ -62,7 +105,7 @@ public class main_gui extends javax.swing.JFrame {
         ap90 = new javax.swing.JTextField();
         ap01 = new javax.swing.JTextField();
         ap11 = new javax.swing.JTextField();
-        a21 = new javax.swing.JTextField();
+        ap21 = new javax.swing.JTextField();
         ap31 = new javax.swing.JTextField();
         ap41 = new javax.swing.JTextField();
         ap51 = new javax.swing.JTextField();
@@ -311,45 +354,11 @@ public class main_gui extends javax.swing.JFrame {
         bg_vector_resources.setLayout(bg_vector_resourcesLayout);
         bg_vector_resourcesLayout.setHorizontalGroup(
             bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 550, Short.MAX_VALUE)
+            .addGap(0, 500, Short.MAX_VALUE)
         );
         bg_vector_resourcesLayout.setVerticalGroup(
             bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 281, Short.MAX_VALUE)
-        );
-
-        status_bg.setBackground(new java.awt.Color(255, 255, 255));
-        status_bg.setRoundBottomLeft(20);
-        status_bg.setRoundBottomRight(20);
-        status_bg.setRoundTopLeft(20);
-        status_bg.setRoundTopRight(20);
-
-        javax.swing.GroupLayout status_bgLayout = new javax.swing.GroupLayout(status_bg);
-        status_bg.setLayout(status_bgLayout);
-        status_bgLayout.setHorizontalGroup(
-            status_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 550, Short.MAX_VALUE)
-        );
-        status_bgLayout.setVerticalGroup(
-            status_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 190, Short.MAX_VALUE)
-        );
-
-        event_listener.setBackground(new java.awt.Color(255, 255, 255));
-        event_listener.setRoundBottomLeft(20);
-        event_listener.setRoundBottomRight(20);
-        event_listener.setRoundTopLeft(20);
-        event_listener.setRoundTopRight(20);
-
-        javax.swing.GroupLayout event_listenerLayout = new javax.swing.GroupLayout(event_listener);
-        event_listener.setLayout(event_listenerLayout);
-        event_listenerLayout.setHorizontalGroup(
-            event_listenerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 870, Short.MAX_VALUE)
-        );
-        event_listenerLayout.setVerticalGroup(
-            event_listenerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 180, Short.MAX_VALUE)
         );
 
         matrix_title_proces_bg.setBackground(new java.awt.Color(255, 255, 255));
@@ -555,10 +564,10 @@ public class main_gui extends javax.swing.JFrame {
         ap11.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         ap11.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        a21.setBackground(new java.awt.Color(234, 234, 234));
-        a21.setForeground(new java.awt.Color(29, 29, 29));
-        a21.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        a21.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        ap21.setBackground(new java.awt.Color(234, 234, 234));
+        ap21.setForeground(new java.awt.Color(29, 29, 29));
+        ap21.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        ap21.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         ap31.setBackground(new java.awt.Color(234, 234, 234));
         ap31.setForeground(new java.awt.Color(29, 29, 29));
@@ -962,7 +971,7 @@ public class main_gui extends javax.swing.JFrame {
                             .addComponent(ap41, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                             .addComponent(ap31, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(ap11, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(a21, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(ap21, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(ap01, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(matrix_resources_allocate_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1157,7 +1166,7 @@ public class main_gui extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(ap11, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(a21, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(ap21, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(ap31, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -2035,28 +2044,23 @@ public class main_gui extends javax.swing.JFrame {
                         .addGap(106, 106, 106)
                         .addComponent(validate_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(150, 150, 150)
-                        .addComponent(reset_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(reset_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(main_gui_bgLayout.createSequentialGroup()
                         .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(main_gui_bgLayout.createSequentialGroup()
-                                .addGap(0, 4, Short.MAX_VALUE)
-                                .addComponent(event_listener, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(260, 260, 260))
-                            .addGroup(main_gui_bgLayout.createSequentialGroup()
                                 .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
                                 .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18))
+                                .addGap(18, 27, Short.MAX_VALUE))
                             .addGroup(main_gui_bgLayout.createSequentialGroup()
                                 .addGap(52, 52, 52)
                                 .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(42, 42, 42)))
-                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(status_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(10, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(28, 28, 28))))
         );
         main_gui_bgLayout.setVerticalGroup(
             main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2067,32 +2071,23 @@ public class main_gui extends javax.swing.JFrame {
                     .addComponent(validate_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(reset_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
+                .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
+                    .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
                 .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(main_gui_bgLayout.createSequentialGroup()
-                        .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(143, 143, 143)
-                        .addComponent(status_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(main_gui_bgLayout.createSequentialGroup()
-                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
-                            .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))
-                        .addGap(18, 18, 18)
-                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(71, 71, 71)
-                        .addComponent(event_listener, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(114, Short.MAX_VALUE))
+                    .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(365, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(main_gui_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(main_gui_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 1714, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2156,11 +2151,10 @@ public class main_gui extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new main_gui().setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> new main_gui().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField a21;
     private javax.swing.JTextField ap0;
     private javax.swing.JTextField ap00;
     private javax.swing.JTextField ap01;
@@ -2179,6 +2173,7 @@ public class main_gui extends javax.swing.JFrame {
     private javax.swing.JTextField ap16;
     private javax.swing.JTextField ap2;
     private javax.swing.JTextField ap20;
+    private javax.swing.JTextField ap21;
     private javax.swing.JTextField ap22;
     private javax.swing.JTextField ap23;
     private javax.swing.JTextField ap24;
@@ -2248,7 +2243,6 @@ public class main_gui extends javax.swing.JFrame {
     private javax.swing.JTextField ar5;
     private javax.swing.JTextField ar6;
     private Assets.PanelRound bg_vector_resources;
-    private Assets.PanelRound event_listener;
     private Assets.PanelRound exec_button;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -2345,7 +2339,7 @@ public class main_gui extends javax.swing.JFrame {
     private javax.swing.JTextField mr5;
     private javax.swing.JTextField mr6;
     private Assets.PanelRound reset_button;
-    private Assets.PanelRound status_bg;
     private Assets.PanelRound validate_button;
     // End of variables declaration//GEN-END:variables
+
 }

@@ -18,11 +18,11 @@ public class start_menu extends javax.swing.JFrame {
     public start_menu() {
         initComponents();
     }
-    public String getCP(){
-        return cp.getText();
+    public int getCP(){
+        return Integer.parseInt(cp.getText());
     }
-    public String getRP(){
-        return cp.getText();
+    public int getRP(){
+        return Integer.parseInt(cr.getText());
     }
 
     /**
@@ -112,8 +112,8 @@ public class start_menu extends javax.swing.JFrame {
 
     private void validate_buttonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_validate_buttonMouseClicked
         // TODO add your handling code here:
-        main_gui m = new main_gui ();
-        model l= new model(Integer.parseInt(getCP()),Integer.parseInt(getRP()));
+        main_gui m = new main_gui (this);
+        //model l= new model(Integer.parseInt(getCP()),Integer.parseInt(getRP()));
         m.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_validate_buttonMouseClicked
