@@ -17,6 +17,7 @@ public class start_menu extends javax.swing.JFrame {
      */
     public start_menu() {
         initComponents();
+        this.setLocationRelativeTo(null);
     }
     public int getCP(){
         return Integer.parseInt(cp.getText());
@@ -40,17 +41,21 @@ public class start_menu extends javax.swing.JFrame {
         cp = new javax.swing.JTextField();
         cr = new javax.swing.JTextField();
         validate_button = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Ingreso de dimensiones");
 
         start_menu_bg.setBackground(new java.awt.Color(204, 255, 255));
 
-        cp_title.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cp_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 18)); // NOI18N
+        cp_title.setForeground(new java.awt.Color(51, 51, 51));
         cp_title.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         cp_title.setText("Cantidad de procesos");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(51, 51, 51));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Cantidad de Recursos");
 
@@ -61,24 +66,42 @@ public class start_menu extends javax.swing.JFrame {
             }
         });
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(168, 199, 202));
+        jLabel2.setText("min-max : 1-10");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(168, 199, 202));
+        jLabel3.setText("min-max: 2-7");
+
         javax.swing.GroupLayout start_menu_bgLayout = new javax.swing.GroupLayout(start_menu_bg);
         start_menu_bg.setLayout(start_menu_bgLayout);
         start_menu_bgLayout.setHorizontalGroup(
             start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(start_menu_bgLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(cp_title))
-                .addGap(27, 27, 27)
-                .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(cp, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cr, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE))
-                .addContainerGap(137, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, start_menu_bgLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(validate_button)
-                .addGap(28, 28, 28))
+                .addGap(40, 40, 40))
+            .addGroup(start_menu_bgLayout.createSequentialGroup()
+                .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(start_menu_bgLayout.createSequentialGroup()
+                        .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(start_menu_bgLayout.createSequentialGroup()
+                                .addGap(19, 19, 19)
+                                .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(cp_title)))
+                            .addGroup(start_menu_bgLayout.createSequentialGroup()
+                                .addGap(85, 85, 85)
+                                .addComponent(jLabel2)))
+                        .addGap(27, 27, 27)
+                        .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(cp, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cr, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE)))
+                    .addGroup(start_menu_bgLayout.createSequentialGroup()
+                        .addGap(90, 90, 90)
+                        .addComponent(jLabel3)))
+                .addContainerGap(56, Short.MAX_VALUE))
         );
         start_menu_bgLayout.setVerticalGroup(
             start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -87,13 +110,17 @@ public class start_menu extends javax.swing.JFrame {
                 .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cp_title)
                     .addComponent(cp, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(49, 49, 49)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGap(36, 36, 36)
                 .addGroup(start_menu_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(cr, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(validate_button)
-                .addGap(39, 39, 39))
+                .addGap(21, 21, 21))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -114,6 +141,7 @@ public class start_menu extends javax.swing.JFrame {
         // TODO add your handling code here:
         main_gui m = new main_gui (this);
         //model l= new model(Integer.parseInt(getCP()),Integer.parseInt(getRP()));
+        m.setLocationRelativeTo(null);
         m.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_validate_buttonMouseClicked
@@ -148,6 +176,8 @@ public class start_menu extends javax.swing.JFrame {
     private javax.swing.JLabel cp_title;
     private javax.swing.JTextField cr;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel start_menu_bg;
     private javax.swing.JButton validate_button;
     // End of variables declaration//GEN-END:variables
