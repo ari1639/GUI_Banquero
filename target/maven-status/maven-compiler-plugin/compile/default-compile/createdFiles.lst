@@ -1,4 +1,5 @@
 UI\start_menu.class
+controlador\controlador.class
 UI\main_gui.class
 UI\start_menu$1.class
 Modelo\model.class

@@ -2,6 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package UI;
+import controlador.controlador;
 /**
  *
  * @author Aris
@@ -11,17 +12,45 @@ public class main_gui extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(main_gui.class.getName());
     private javax.swing.JTextField[][] matrixAP;
     private javax.swing.JTextField[][] matrixMP;
+    private javax.swing.JTextField[] vectorR;
     private start_menu v1;
-    int m;
-    int n;
+    private int m;
+    private int n;
     /**
      * Creates new form user_gui
      */
     public main_gui(start_menu ant) {
-        initComponents();
         this.v1=ant;
-        this.m=v1.getCP();
-        this.n=v1.getRP();
+        initComponents();
+        controlador c = new controlador(this,v1);
+        c.initMaN();
+        for(int i=0;i<10;i++){
+            for(int j=0;j<7;j++){
+                matrixAP[i][j].setVisible(false);
+                matrixMP[i][j].setVisible(false);
+            }
+        }
+        matrixInit(m,n);
+    }
+    public void setM(int m){
+        this.m=m;
+    }
+    public void setN(int n){
+        this.n=n;
+    }
+    public javax.swing.JTextField[] getVectorR(){
+        vectorR=new javax.swing.JTextField[]{
+            vmrd0,
+            vmrd1,
+            vmrd2,
+            vmrd3,
+            vmrd4,
+            vmrd5,
+            vmrd6
+        };
+        return vectorR;
+    }
+    public javax.swing.JTextField[][] getMatrixAP(){
         matrixAP = new javax.swing.JTextField[][] {
             {ap00, ap01, ap02, ap03, ap04, ap05, ap06},
             {ap10, ap11, ap12, ap13, ap14, ap15, ap16},
@@ -34,7 +63,9 @@ public class main_gui extends javax.swing.JFrame {
             {ap80, ap81, ap82, ap83, ap84, ap85, ap86},
             {ap90, ap91, ap92, ap93, ap94, ap95, ap96}
         };
-        
+        return matrixAP;
+    }
+    public javax.swing.JTextField[][] getMatrixMP(){
         matrixMP = new javax.swing.JTextField[][]{
             {mp00, mp01, mp02, mp03, mp04, mp05, mp06},
             {mp10, mp11, mp12, mp13, mp14, mp15, mp16},
@@ -47,14 +78,8 @@ public class main_gui extends javax.swing.JFrame {
             {mp80, mp81, mp82, mp83, mp84, mp85, mp86},
             {mp90, mp91, mp92, mp93, mp94, mp95, mp96}
         };
-        for(int i=0;i<10;i++){
-            for(int j=0;j<7;j++){
-                matrixAP[i][j].setVisible(false);
-                matrixMP[i][j].setVisible(false);
-            }
-        }
-        matrixInit(m,n);
-    }
+        return matrixMP;
+}
     private void matrixInit(int m , int n){
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
@@ -299,7 +324,7 @@ public class main_gui extends javax.swing.JFrame {
 
         validate_button_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
         validate_button_title.setForeground(new java.awt.Color(232, 232, 232));
-        validate_button_title.setText("Validar Solicitud");
+        validate_button_title.setText("Pedir recursos");
 
         javax.swing.GroupLayout validate_buttonLayout = new javax.swing.GroupLayout(validate_button);
         validate_button.setLayout(validate_buttonLayout);
@@ -308,7 +333,7 @@ public class main_gui extends javax.swing.JFrame {
             .addGroup(validate_buttonLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(validate_button_title)
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
         validate_buttonLayout.setVerticalGroup(
             validate_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
