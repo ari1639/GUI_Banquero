@@ -12,31 +12,67 @@ public class main_gui extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(main_gui.class.getName());
     private javax.swing.JTextField[][] matrixAP;
     private javax.swing.JTextField[][] matrixMP;
+    private javax.swing.JTextField[] vSR;
     private javax.swing.JTextField[] vectorR;
+    private controlador con;
     private start_menu v1;
     private int m;
     private int n;
+    private int pk;
     /**
      * Creates new form user_gui
      */
     public main_gui(start_menu ant) {
         this.v1=ant;
+        this.m=ant.getCP();
+        this.n=ant.getRP();
         initComponents();
-        controlador c = new controlador(this,v1);
-        c.initMaN();
+        getMatrixAP();
+        getMatrixMP();
         for(int i=0;i<10;i++){
             for(int j=0;j<7;j++){
                 matrixAP[i][j].setVisible(false);
                 matrixMP[i][j].setVisible(false);
             }
         }
+        getVectorR();
+        for(int i=0;i<7;i++){
+            vectorR[i].setVisible(false);
+        }
         matrixInit(m,n);
+        this.con=new controlador(this,v1);
+    }
+
+    public int getPk() {
+        return pk;
+    }
+
+    public void setPk(int pk) {
+        this.pk = pk;
+    }
+    
+    public void setMSR(javax.swing.JTextField[] sr){
+        this.vSR=sr;
+    }
+    public javax.swing.JTextField[] getMSR(){
+        return vSR;
     }
     public void setM(int m){
         this.m=m;
     }
     public void setN(int n){
         this.n=n;
+    }
+    public void setS(String txt){
+        status.setText(txt);
+    }
+    public void excep(){
+        javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Revisa los datos ingresados antes de continuar.", 
+        "Advertencia",
+        javax.swing.JOptionPane.WARNING_MESSAGE 
+);
     }
     public javax.swing.JTextField[] getVectorR(){
         vectorR=new javax.swing.JTextField[]{
@@ -65,6 +101,13 @@ public class main_gui extends javax.swing.JFrame {
         };
         return matrixAP;
     }
+    public void actualizarMatrizAsignacion(int[][] allocation, int filas, int cols) {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < cols; j++) {
+                matrixAP[i][j].setText(String.valueOf(allocation[i][j]));
+            }
+        }
+    }
     public javax.swing.JTextField[][] getMatrixMP(){
         matrixMP = new javax.swing.JTextField[][]{
             {mp00, mp01, mp02, mp03, mp04, mp05, mp06},
@@ -87,6 +130,9 @@ public class main_gui extends javax.swing.JFrame {
                 matrixMP[i][j].setVisible(true);
             }
         }
+        for(int k=0;k<n;k++){
+            vectorR[k].setVisible(true);
+        }
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -98,12 +144,6 @@ public class main_gui extends javax.swing.JFrame {
     private void initComponents() {
 
         main_gui_bg = new javax.swing.JPanel();
-        validate_button = new Assets.PanelRound();
-        validate_button_title = new javax.swing.JLabel();
-        reset_button = new Assets.PanelRound();
-        reset_button_title = new javax.swing.JLabel();
-        exec_button = new Assets.PanelRound();
-        exec_button_title = new javax.swing.JLabel();
         bg_vector_resources = new Assets.PanelRound();
         bg_vector_resources_title = new javax.swing.JLabel();
         vmr3 = new javax.swing.JTextField();
@@ -300,6 +340,12 @@ public class main_gui extends javax.swing.JFrame {
         mp96 = new javax.swing.JTextField();
         mp16 = new javax.swing.JTextField();
         mp66 = new javax.swing.JTextField();
+        bg_status = new Assets.PanelRound();
+        title_status = new javax.swing.JLabel();
+        status = new javax.swing.JTextField();
+        exec_button = new javax.swing.JButton();
+        s_button = new javax.swing.JButton();
+        r_button = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Algoritmo del banquero");
@@ -307,124 +353,17 @@ public class main_gui extends javax.swing.JFrame {
         main_gui_bg.setBackground(new java.awt.Color(211, 246, 250));
         main_gui_bg.setPreferredSize(new java.awt.Dimension(1700, 980));
 
-        validate_button.setBackground(new java.awt.Color(111, 153, 196));
-        validate_button.setPreferredSize(new java.awt.Dimension(230, 60));
-        validate_button.setRoundBottomLeft(20);
-        validate_button.setRoundBottomRight(20);
-        validate_button.setRoundTopLeft(20);
-        validate_button.setRoundTopRight(20);
-        validate_button.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                validate_buttonMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                validate_buttonMouseExited(evt);
-            }
-        });
-
-        validate_button_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
-        validate_button_title.setForeground(new java.awt.Color(232, 232, 232));
-        validate_button_title.setText("Pedir recursos");
-
-        javax.swing.GroupLayout validate_buttonLayout = new javax.swing.GroupLayout(validate_button);
-        validate_button.setLayout(validate_buttonLayout);
-        validate_buttonLayout.setHorizontalGroup(
-            validate_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(validate_buttonLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(validate_button_title)
-                .addContainerGap(39, Short.MAX_VALUE))
-        );
-        validate_buttonLayout.setVerticalGroup(
-            validate_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(validate_buttonLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(validate_button_title)
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
-
-        reset_button.setBackground(new java.awt.Color(203, 210, 220));
-        reset_button.setPreferredSize(new java.awt.Dimension(230, 60));
-        reset_button.setRoundBottomLeft(20);
-        reset_button.setRoundBottomRight(20);
-        reset_button.setRoundTopLeft(20);
-        reset_button.setRoundTopRight(20);
-        reset_button.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                reset_buttonMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                reset_buttonMouseExited(evt);
-            }
-        });
-
-        reset_button_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
-        reset_button_title.setForeground(new java.awt.Color(22, 22, 22));
-        reset_button_title.setText("Reiniciar");
-
-        javax.swing.GroupLayout reset_buttonLayout = new javax.swing.GroupLayout(reset_button);
-        reset_button.setLayout(reset_buttonLayout);
-        reset_buttonLayout.setHorizontalGroup(
-            reset_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(reset_buttonLayout.createSequentialGroup()
-                .addGap(59, 59, 59)
-                .addComponent(reset_button_title)
-                .addContainerGap(62, Short.MAX_VALUE))
-        );
-        reset_buttonLayout.setVerticalGroup(
-            reset_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(reset_buttonLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(reset_button_title)
-                .addContainerGap(16, Short.MAX_VALUE))
-        );
-
-        exec_button.setBackground(new java.awt.Color(139, 197, 144));
-        exec_button.setPreferredSize(new java.awt.Dimension(230, 60));
-        exec_button.setRoundBottomLeft(20);
-        exec_button.setRoundBottomRight(20);
-        exec_button.setRoundTopLeft(20);
-        exec_button.setRoundTopRight(20);
-        exec_button.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                exec_buttonMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                exec_buttonMouseExited(evt);
-            }
-        });
-
-        exec_button_title.setBackground(new java.awt.Color(228, 228, 228));
-        exec_button_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
-        exec_button_title.setForeground(new java.awt.Color(255, 255, 255));
-        exec_button_title.setText("Ejecutar");
-
-        javax.swing.GroupLayout exec_buttonLayout = new javax.swing.GroupLayout(exec_button);
-        exec_button.setLayout(exec_buttonLayout);
-        exec_buttonLayout.setHorizontalGroup(
-            exec_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(exec_buttonLayout.createSequentialGroup()
-                .addGap(91, 91, 91)
-                .addComponent(exec_button_title)
-                .addContainerGap(34, Short.MAX_VALUE))
-        );
-        exec_buttonLayout.setVerticalGroup(
-            exec_buttonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(exec_buttonLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(exec_button_title)
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
-
         bg_vector_resources.setBackground(new java.awt.Color(255, 255, 255));
         bg_vector_resources.setPreferredSize(new java.awt.Dimension(550, 281));
         bg_vector_resources.setRoundBottomLeft(20);
         bg_vector_resources.setRoundBottomRight(20);
         bg_vector_resources.setRoundTopLeft(20);
         bg_vector_resources.setRoundTopRight(20);
+        bg_vector_resources.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         bg_vector_resources_title.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
-        bg_vector_resources_title.setText("Recursos disponibles");
+        bg_vector_resources_title.setText("Recursos del sistema");
+        bg_vector_resources.add(bg_vector_resources_title, new org.netbeans.lib.awtextra.AbsoluteConstraints(118, 14, -1, -1));
 
         vmr3.setEditable(false);
         vmr3.setBackground(new java.awt.Color(213, 225, 225));
@@ -433,6 +372,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr3.setText("R3");
         vmr3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr3, new org.netbeans.lib.awtextra.AbsoluteConstraints(231, 55, 50, 32));
 
         vmr0.setEditable(false);
         vmr0.setBackground(new java.awt.Color(213, 225, 225));
@@ -441,6 +381,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr0.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr0.setText("R0");
         vmr0.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr0, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 55, 50, 32));
 
         vmr6.setEditable(false);
         vmr6.setBackground(new java.awt.Color(213, 225, 225));
@@ -449,6 +390,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr6.setText("R6");
         vmr6.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr6, new org.netbeans.lib.awtextra.AbsoluteConstraints(435, 55, 50, 32));
 
         vmr4.setEditable(false);
         vmr4.setBackground(new java.awt.Color(213, 225, 225));
@@ -457,6 +399,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr4.setText("R4");
         vmr4.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr4, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 55, 50, 32));
 
         vmr1.setEditable(false);
         vmr1.setBackground(new java.awt.Color(213, 225, 225));
@@ -465,6 +408,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr1.setText("R1");
         vmr1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr1, new org.netbeans.lib.awtextra.AbsoluteConstraints(95, 55, 50, 32));
 
         vmr2.setEditable(false);
         vmr2.setBackground(new java.awt.Color(213, 225, 225));
@@ -473,6 +417,7 @@ public class main_gui extends javax.swing.JFrame {
         vmr2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr2.setText("R2");
         vmr2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr2, new org.netbeans.lib.awtextra.AbsoluteConstraints(163, 55, 50, 32));
 
         vmr5.setEditable(false);
         vmr5.setBackground(new java.awt.Color(213, 225, 225));
@@ -481,108 +426,50 @@ public class main_gui extends javax.swing.JFrame {
         vmr5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmr5.setText("R5");
         vmr5.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmr5, new org.netbeans.lib.awtextra.AbsoluteConstraints(367, 55, 50, 32));
 
         vmrd0.setBackground(new java.awt.Color(234, 234, 234));
         vmrd0.setForeground(new java.awt.Color(29, 29, 29));
         vmrd0.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd0.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        vmrd0.addActionListener(this::vmrd0ActionPerformed);
+        bg_vector_resources.add(vmrd0, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 105, 50, 32));
 
         vmrd2.setBackground(new java.awt.Color(234, 234, 234));
         vmrd2.setForeground(new java.awt.Color(29, 29, 29));
         vmrd2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd2.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmrd2, new org.netbeans.lib.awtextra.AbsoluteConstraints(163, 105, 50, 32));
 
         vmrd4.setBackground(new java.awt.Color(234, 234, 234));
         vmrd4.setForeground(new java.awt.Color(29, 29, 29));
         vmrd4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd4.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmrd4, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 105, 50, 32));
 
         vmrd6.setBackground(new java.awt.Color(234, 234, 234));
         vmrd6.setForeground(new java.awt.Color(29, 29, 29));
         vmrd6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd6.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmrd6, new org.netbeans.lib.awtextra.AbsoluteConstraints(435, 105, 50, 32));
 
         vmrd5.setBackground(new java.awt.Color(234, 234, 234));
         vmrd5.setForeground(new java.awt.Color(29, 29, 29));
         vmrd5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd5.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmrd5, new org.netbeans.lib.awtextra.AbsoluteConstraints(367, 105, 50, 32));
 
         vmrd1.setBackground(new java.awt.Color(234, 234, 234));
         vmrd1.setForeground(new java.awt.Color(29, 29, 29));
         vmrd1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        bg_vector_resources.add(vmrd1, new org.netbeans.lib.awtextra.AbsoluteConstraints(95, 105, 50, 32));
 
         vmrd3.setBackground(new java.awt.Color(234, 234, 234));
         vmrd3.setForeground(new java.awt.Color(29, 29, 29));
         vmrd3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         vmrd3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-
-        javax.swing.GroupLayout bg_vector_resourcesLayout = new javax.swing.GroupLayout(bg_vector_resources);
-        bg_vector_resources.setLayout(bg_vector_resourcesLayout);
-        bg_vector_resourcesLayout.setHorizontalGroup(
-            bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(bg_vector_resourcesLayout.createSequentialGroup()
-                .addGap(118, 118, 118)
-                .addComponent(bg_vector_resources_title)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bg_vector_resourcesLayout.createSequentialGroup()
-                .addContainerGap(27, Short.MAX_VALUE)
-                .addGroup(bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(bg_vector_resourcesLayout.createSequentialGroup()
-                        .addComponent(vmrd0, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd4, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd5, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmrd6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(bg_vector_resourcesLayout.createSequentialGroup()
-                        .addComponent(vmr0, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr4, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr5, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(vmr6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(15, 15, 15))
-        );
-        bg_vector_resourcesLayout.setVerticalGroup(
-            bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(bg_vector_resourcesLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(bg_vector_resources_title)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(vmr0, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr4, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr5, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmr6, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(bg_vector_resourcesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(vmrd0, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd4, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd5, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vmrd6, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(39, Short.MAX_VALUE))
-        );
+        bg_vector_resources.add(vmrd3, new org.netbeans.lib.awtextra.AbsoluteConstraints(231, 105, 50, 32));
 
         matrix_title_proces_bg.setBackground(new java.awt.Color(255, 255, 255));
         matrix_title_proces_bg.setPreferredSize(new java.awt.Dimension(450, 60));
@@ -2254,6 +2141,57 @@ public class main_gui extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        title_status.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 24)); // NOI18N
+        title_status.setText("Estado:");
+
+        status.setEditable(false);
+        status.setFont(new java.awt.Font("UD Digi Kyokasho N-R", 0, 14)); // NOI18N
+
+        javax.swing.GroupLayout bg_statusLayout = new javax.swing.GroupLayout(bg_status);
+        bg_status.setLayout(bg_statusLayout);
+        bg_statusLayout.setHorizontalGroup(
+            bg_statusLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bg_statusLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(bg_statusLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(status, javax.swing.GroupLayout.PREFERRED_SIZE, 455, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(title_status))
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+        bg_statusLayout.setVerticalGroup(
+            bg_statusLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bg_statusLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(title_status)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(status, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(31, Short.MAX_VALUE))
+        );
+
+        exec_button.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 18)); // NOI18N
+        exec_button.setText("Ejectuar");
+        exec_button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                exec_buttonMouseClicked(evt);
+            }
+        });
+
+        s_button.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 18)); // NOI18N
+        s_button.setText("Solicitar Recursos");
+        s_button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                s_buttonMouseClicked(evt);
+            }
+        });
+
+        r_button.setFont(new java.awt.Font("UD Digi Kyokasho NK-B", 0, 18)); // NOI18N
+        r_button.setText("Reiniciar");
+        r_button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                r_buttonMouseClicked(evt);
+            }
+        });
+
         javax.swing.GroupLayout main_gui_bgLayout = new javax.swing.GroupLayout(main_gui_bg);
         main_gui_bg.setLayout(main_gui_bgLayout);
         main_gui_bgLayout.setHorizontalGroup(
@@ -2262,54 +2200,60 @@ public class main_gui extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(main_gui_bgLayout.createSequentialGroup()
-                        .addGap(44, 44, 44)
-                        .addComponent(exec_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(106, 106, 106)
-                        .addComponent(validate_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(150, 150, 150)
-                        .addComponent(reset_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                        .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 51, Short.MAX_VALUE))
                     .addGroup(main_gui_bgLayout.createSequentialGroup()
-                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(main_gui_bgLayout.createSequentialGroup()
-                                .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
-                                .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 27, Short.MAX_VALUE))
-                            .addGroup(main_gui_bgLayout.createSequentialGroup()
-                                .addGap(52, 52, 52)
-                                .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(28, 28, 28))))
+                        .addGap(52, 52, 52)
+                        .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(main_gui_bgLayout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(exec_button, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(193, 193, 193)
+                        .addComponent(s_button)
+                        .addGap(234, 234, 234)
+                        .addComponent(r_button, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(bg_status, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28))
         );
         main_gui_bgLayout.setVerticalGroup(
             main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_gui_bgLayout.createSequentialGroup()
-                .addGap(40, 40, 40)
+                .addGap(45, 45, 45)
                 .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(exec_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(validate_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(reset_button, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
-                    .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))
-                .addGap(18, 18, 18)
-                .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(bg_vector_resources, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(66, Short.MAX_VALUE))
+                    .addGroup(main_gui_bgLayout.createSequentialGroup()
+                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(exec_button, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                            .addComponent(s_button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(r_button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(30, 30, 30)
+                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(matrix_title_proces_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
+                            .addComponent(matrix_title_resources_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))
+                        .addGap(31, 31, 31)
+                        .addGroup(main_gui_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(matrix_resources_allocate_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(matrix_resources_allocate_bg1, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(main_gui_bgLayout.createSequentialGroup()
+                        .addGap(77, 77, 77)
+                        .addComponent(bg_vector_resources, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(50, 50, 50)
+                        .addComponent(bg_status, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(main_gui_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 1714, Short.MAX_VALUE)
+            .addComponent(main_gui_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 1725, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2319,35 +2263,33 @@ public class main_gui extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void exec_buttonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_exec_buttonMouseExited
+    private void vmrd0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_vmrd0ActionPerformed
         // TODO add your handling code here:
-        exec_button.setBackground(new java.awt.Color(139,197,144));
-    }//GEN-LAST:event_exec_buttonMouseExited
+    }//GEN-LAST:event_vmrd0ActionPerformed
 
-    private void exec_buttonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_exec_buttonMouseEntered
+    private void exec_buttonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_exec_buttonMouseClicked
         // TODO add your handling code here:
-        exec_button.setBackground(new java.awt.Color(139,203,156));
-    }//GEN-LAST:event_exec_buttonMouseEntered
+        con.init();
+    }//GEN-LAST:event_exec_buttonMouseClicked
 
-    private void reset_buttonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_reset_buttonMouseExited
+    private void s_buttonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_s_buttonMouseClicked
         // TODO add your handling code here:
-        reset_button.setBackground(new java.awt.Color(203,210,220));
-    }//GEN-LAST:event_reset_buttonMouseExited
+        solicitud_recursos_frame sr = new solicitud_recursos_frame(this,m,n);
+        sr.setLocationRelativeTo(null);
+        sr.setVisible(true);
+    }//GEN-LAST:event_s_buttonMouseClicked
 
-    private void reset_buttonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_reset_buttonMouseEntered
+    private void r_buttonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_r_buttonMouseClicked
         // TODO add your handling code here:
-        reset_button.setBackground(new java.awt.Color(222,226,231));
-    }//GEN-LAST:event_reset_buttonMouseEntered
-
-    private void validate_buttonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_validate_buttonMouseExited
-        // TODO add your handling code here:
-        validate_button.setBackground(new java.awt.Color(111,153,196));
-    }//GEN-LAST:event_validate_buttonMouseExited
-
-    private void validate_buttonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_validate_buttonMouseEntered
-        // TODO add your handling code here:
-        validate_button.setBackground(new java.awt.Color(123,166,222));
-    }//GEN-LAST:event_validate_buttonMouseEntered
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                matrixAP[i][j].setText("");
+                matrixMP[i][j].setText("");
+                vectorR[j].setText("");
+            }
+        }
+        con=new controlador(this,v1);
+    }//GEN-LAST:event_r_buttonMouseClicked
 
     /**
      * @param args the command line arguments
@@ -2463,10 +2405,10 @@ public class main_gui extends javax.swing.JFrame {
     private javax.swing.JTextField ar4;
     private javax.swing.JTextField ar5;
     private javax.swing.JTextField ar6;
+    private Assets.PanelRound bg_status;
     private Assets.PanelRound bg_vector_resources;
     private javax.swing.JLabel bg_vector_resources_title;
-    private Assets.PanelRound exec_button;
-    private javax.swing.JLabel exec_button_title;
+    private javax.swing.JButton exec_button;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel main_gui_bg;
@@ -2561,10 +2503,10 @@ public class main_gui extends javax.swing.JFrame {
     private javax.swing.JTextField mr4;
     private javax.swing.JTextField mr5;
     private javax.swing.JTextField mr6;
-    private Assets.PanelRound reset_button;
-    private javax.swing.JLabel reset_button_title;
-    private Assets.PanelRound validate_button;
-    private javax.swing.JLabel validate_button_title;
+    private javax.swing.JButton r_button;
+    private javax.swing.JButton s_button;
+    private javax.swing.JTextField status;
+    private javax.swing.JLabel title_status;
     private javax.swing.JTextField vmr0;
     private javax.swing.JTextField vmr1;
     private javax.swing.JTextField vmr2;

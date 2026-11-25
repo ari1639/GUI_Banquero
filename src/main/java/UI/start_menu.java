@@ -65,6 +65,7 @@ public class start_menu extends javax.swing.JFrame {
                 validate_buttonMouseClicked(evt);
             }
         });
+        validate_button.addActionListener(this::validate_buttonActionPerformed);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(168, 199, 202));
@@ -145,6 +146,10 @@ public class start_menu extends javax.swing.JFrame {
         m.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_validate_buttonMouseClicked
+
+    private void validate_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_validate_buttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_validate_buttonActionPerformed
 
     /**
      * @param args the command line arguments
