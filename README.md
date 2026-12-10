@@ -1,6 +1,6 @@
 # Documentación – Simulador del Algoritmo del Banquero (Java Swing)
 
-Guía para entender, mantener y modificar el proyecto.
+Guía para entender, mantener y modificar el proyecto. (Version 27 de java).
 
 
 ## 1. ¿Qué hace el programa?
